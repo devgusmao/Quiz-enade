@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz ENADE Computação</title>
+<meta name="description" content="Quiz gratuito para estudar para o ENADE de Ciência da Computação: questões objetivas com gabarito comentado e resposta-modelo de discursiva.">
+<meta name="theme-color" content="#4b45d6">
+<meta property="og:title" content="Quiz ENADE — Ciência da Computação">
+<meta property="og:description" content="Questões objetivas com gabarito comentado, caderno de erros e resposta-modelo de discursiva.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Quiz ENADE — Ciência da Computação</h1>
+      <p><span id="qCount">0</span> questões com gabarito comentado</p>
+    </div>
+    <button id="themeBtn" class="icon-btn" type="button" aria-label="Alternar tema">☾</button>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button id="tQuiz" class="on" role="tab" aria-selected="true" type="button">Objetivas</button>
+    <button id="tDisc" role="tab" aria-selected="false" type="button">Discursiva</button>
+  </nav>
+
+  <noscript><div class="card">Ative o JavaScript para usar o quiz.</div></noscript>
+
+  <!-- ESTATÍSTICAS (salvas só neste navegador) -->
+  <section id="homeStats" class="card">
+    <div class="stats">
+      <div class="stat"><b id="sResp">0</b><span>respondidas</span></div>
+      <div class="stat"><b id="sPct">—</b><span>acerto geral</span></div>
+      <div class="stat"><b id="sErr">0</b><span>no caderno de erros</span></div>
+    </div>
+    <div class="actions">
+      <button id="bNotebook" class="btn" type="button" disabled>Caderno de erros vazio</button>
+      <button id="bResetStats" class="btn" type="button">Zerar histórico</button>
+    </div>
+  </section>
+
+  <!-- CONFIGURAÇÃO -->
+  <section id="cfg" class="card">
+    <h2>Montar rodada</h2>
+    <div class="grid">
+      <div><label class="lbl" for="fFonte">Fonte</label>
+        <select id="fFonte"><option value="all">Todas</option><option value="sim">Simulado 2026</option><option value="extra">Extras</option></select></div>
+      <div><label class="lbl" for="fTema">Tema</label><select id="fTema"></select></div>
+      <div><label class="lbl" for="fOrdem">Ordem</label>
+        <select id="fOrdem"><option value="rand">Aleatória</option><option value="seq">Sequencial</option></select></div>
+      <div><label class="lbl" for="fQtd">Quantidade</label>
+        <select id="fQtd"><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="0" selected>Todas</option></select></div>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" id="cMix"> Embaralhar alternativas</label>
+      <label><input type="checkbox" id="cTimer"> Cronômetro</label>
+      <label><input type="checkbox" id="cProva"> Modo prova</label>
+    </div>
+    <p id="provaHint" class="small hide">Modo prova: o gabarito só aparece no final, e você pode voltar e trocar respostas.</p>
+    <p class="small" id="disp"></p>
+    <button id="bStart" class="btn pri block" type="button">Começar</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="card hide" aria-live="polite">
+    <div class="meta"><span class="tag" id="qTema"></span><span><span id="qTime" class="hide"></span> <span id="qPos"></span></span></div>
+    <div class="bar"><i id="qBar"></i></div>
+    <p class="q" id="qTxt" tabindex="-1"></p>
+    <div id="qOpts"></div>
+    <div class="exp hide" id="qExp" role="status"></div>
+    <div class="nav">
+      <button id="bStop" class="btn" type="button">Encerrar</button>
+      <button id="bPrev" class="btn hide" type="button">← Voltar</button>
+      <button id="bNext" class="btn pri" type="button" disabled>Próxima →</button>
+    </div>
+  </section>
+
+  <!-- RESULTADO -->
+  <section id="res" class="card hide">
+    <div class="center">
+      <div class="ring" id="rRing"><div><b id="rPct">0%</b><span>acertos</span></div></div>
+      <p id="rScore" style="margin:0;font-weight:600"></p>
+      <p id="rMsg" class="small"></p>
+    </div>
+    <h2 style="margin-top:16px">Desempenho por tema</h2>
+    <div id="rTopics"></div>
+    <div class="actions">
+      <button id="bWrong" class="btn pri" type="button">Refazer só as erradas</button>
+      <button id="bReview" class="btn" type="button">Revisar respostas</button>
+      <button id="bNew" class="btn" type="button">Nova rodada</button>
+    </div>
+    <div id="rReviewBox" class="hide"><div id="rReview"></div></div>
+  </section>
+
+  <!-- DISCURSIVA -->
+  <section id="disc" class="card disc hide">
+    <span class="tag">Questão Discursiva 01</span>
+    <p class="q" style="margin-top:12px">Sistema para prever risco de evasão e oferecer apoio a estudantes. Dados: notas, frequência, solicitações de assistência e variáveis socioeconômicas; vários semestres por estudante; grupos sub-representados. Não pode bloquear matrículas nem aplicar sanções automaticamente. Texto de 20 a 30 linhas cobrindo: (a) separação/avaliação sem vazamento + 2 métricas; (b) 2 medidas de proteção de dados + verificação de disparidades; (c) fluxo com revisão humana, contestação e acessibilidade.</p>
+
+    <h3>O que o corretor procura</h3>
+    <ul>
+      <li><b>a)</b> Separar <b>por estudante</b> (todos os semestres de um aluno ficam só no treino ou só no teste: <i>group split</i>) e <b>por tempo</b> (treinar em semestres antigos, testar nos mais recentes, simulando o uso futuro). Pré-processamento ajustado só no treino. Métricas: <b>recall</b> (quantos evadidos reais o modelo encontra) e <b>precisão</b> / <b>F1</b> ou <b>AUC-PR</b> (classes desbalanceadas; acurácia engana).</li>
+      <li><b>b)</b> Proteção: <b>pseudonimização/anonimização</b>, <b>minimização</b> (só dados necessários, LGPD), <b>controle de acesso + criptografia + logs</b>. Disparidade: calcular métricas <b>por grupo</b> (recall, taxa de falso positivo/negativo). Se houver diferença relevante: recalibrar/reponderar, coletar mais dados dos grupos sub-representados e <b>não implantar</b> (ou só como piloto) até corrigir.</li>
+      <li><b>c)</b> Fluxo: modelo gera <b>alerta</b> (não decisão) → <b>servidor/tutor revisa</b> → contato e oferta de apoio → estudante pode <b>ver, corrigir dados e contestar</b> → feedback realimenta o modelo. Interface acessível (WCAG, leitor de tela, linguagem simples). Tudo voltado a <b>apoio</b>, nunca sanção.</li>
+    </ul>
+
+    <h3>Resposta-modelo (≈25 linhas)</h3>
+    <p>Para evitar vazamento entre treino e teste, a separação dos dados deve ser feita por estudante, e não por registro: como cada aluno possui vários semestres, todos os seus registros devem ficar exclusivamente no treino ou no teste, impedindo que o modelo “memorize” o indivíduo. Além disso, como o modelo será usado para prever o futuro, recomenda-se uma divisão temporal, treinando com semestres anteriores e avaliando nos mais recentes, com etapas de pré-processamento ajustadas apenas no conjunto de treino. Como a evasão é um evento minoritário, a acurácia isolada é enganosa; o recall indica a proporção de estudantes em risco efetivamente identificados, evitando que alguém fique sem apoio, enquanto a precisão mede quantos alertas são corretos, evitando sobrecarregar as equipes com casos falsos.</p>
+    <p>Quanto à proteção dos dados, duas medidas essenciais são a pseudonimização dos identificadores e a minimização, coletando apenas variáveis necessárias à finalidade de apoio, conforme a LGPD, associadas a controle de acesso por perfil e registro de auditoria. Para verificar disparidades, as métricas devem ser calculadas separadamente por grupo, comparando, por exemplo, recall e taxa de falsos positivos. Diferenças relevantes devem condicionar a implantação: o modelo só deve ser liberado após ajustes, como reponderação ou coleta de dados mais representativos, e com monitoramento contínuo após entrar em produção.</p>
+    <p>Por fim, o sistema deve apenas gerar alertas, nunca decisões. Cada alerta é analisado por um profissional, que contata o estudante e oferece tutoria, assistência estudantil ou acompanhamento pedagógico. O estudante deve poder consultar os dados usados, solicitar correções e contestar a classificação, e essas respostas devem realimentar o modelo. A interface precisa seguir padrões de acessibilidade, com compatibilidade com leitores de tela e linguagem clara. Assim, o fluxo reforça a finalidade do projeto: ampliar o apoio e a permanência, sem bloquear matrículas ou punir estudantes.</p>
+  </section>
+
+  <footer>
+    <p>Material de estudo não oficial, sem vínculo com o INEP. A Q04 teve o enunciado reconstruído; as questões “Extra” são autorais.<br>
+    Seu progresso fica salvo apenas neste navegador.</p>
+  </footer>
+</div>
+<script src="js/questions.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
